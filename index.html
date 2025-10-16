@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda de Ropa y Calzado</title>
+<style>
+body { margin:0; font-family:'Segoe UI', sans-serif; background:#121212; color:#e0e0e0; }
+header { background:#1e1e1e; padding:10px 20px; text-align:center; border-bottom:2px solid #444; }
+header p, header a { margin:4px 0; color:#25D366; text-decoration:none; }
+header a:hover { color:#128C7E; }
+
+.container { max-width:1000px; margin:20px auto; padding:10px; }
+h1, h2 { text-align:center; color:#fff; }
+h1 { font-size:32px; margin-bottom:10px; }
+h2 { font-size:22px; margin:20px 0 10px; border-bottom:2px solid #444; display:inline-block; padding-bottom:5px; }
+
+.category-grid { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-bottom:30px; }
+.category-card { background:#1e1e1e; width:220px; border-radius:10px; text-align:center; cursor:pointer; transition: transform 0.2s; }
+.category-card:hover { transform: scale(1.05); }
+.category-card img { width:100%; height:130px; object-fit:cover; border-radius:10px 10px 0 0; }
+.category-card h3 { margin:10px 0; }
+
+.products { display:none; flex-wrap:wrap; gap:15px; justify-content:center; }
+.card { background:#1e1e1e; padding:15px; border-radius:10px; width:220px; text-align:center; position:relative; }
+.card img { width:100%; height:auto; object-fit:cover; border-radius:8px; margin-bottom:10px; }
+.card h3 { font-size:16px; margin:5px 0; }
+.card p { color:#bb86fc; font-weight:bold; margin:5px 0; }
+.btn { display:inline-block; padding:10px 16px; background:#25D366; color:white; border-radius:6px; text-decoration:none; font-weight:bold; margin-top:5px; }
+.btn:hover { background:#128C7E; }
+
+footer { margin-top:30px; padding:15px; background:#1e1e1e; border-top:2px solid #444; text-align:center; }
+
+#adminPanel { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:#222; border:2px solid #555; border-radius:10px; padding:20px; z-index:9999; width:90%; max-width:380px; color:white; max-height:90vh; overflow:auto; }
+#adminPanel input, #adminPanel button, #adminPanel select { width:100%; margin:5px 0; padding:8px; border:none; border-radius:5px; }
+#adminPanel button { background:#25D366; color:white; cursor:pointer; }
+#adminPanel button:hover { background:#128C7E; }
+#adminPanel h3 { margin-top:0; }
+#adminPanel label { font-size:14px; margin-top:8px; display:block; }
+
+.product-item { background:#333; padding:8px; margin:5px 0; border-radius:5px; display:flex; justify-content:space-between; align-items:center; }
+.product-item button { width:70px; padding:4px; font-size:12px; }
+
+#editForm { display:none; border-top:1px solid #555; margin-top:10px; padding-top:10px; }
+
+@media(max-width:600px){ 
+  .category-card, .card { width:90%; margin:0 auto; }
+  .category-grid, .products { gap:15px; flex-direction:column; align-items:center; }
+  .btn { padding:12px 18px; font-size:15px; }
+}
+
+@media(max-width:480px){
+  header p { font-size:12px; line-height:1.3; }
+  h1 { font-size:26px; }
+  h2 { font-size:18px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p>📍 Dirección: Calle Hugo Regalado, La Yagua, Mao, RD | <a href="https://www.google.com/maps?q=Calle+Hugo+Regalado,+La+Yagua,+Mao,+RD" target="_blank">Cómo llegar</a></p>
+  <p>📞 <a href="tel:+18496546746">+1 849-654-6746</a></p>
+  <p>✉️ <a href="mailto:alanjose@gmail.com">alanjose@gmail.com</a></p>
+  <p>🌐 
+    <a href="https://instagram.com/tuusuario" target="_blank">Instagram</a> | 
+    <a href="https://facebook.com/tuusuario" target="_blank">Facebook</a>
+  </p>
+</header>
+
+<div class="container">
+<h1>Tienda de Ropa y Calzado</h1>
+
+<h2>Categorías</h2>
+<div class="category-grid">
+  <div class="category-card" onclick="showProducts('hombres')">
+    <img src="https://i.imgur.com/gIJ2ITT.jpeg" alt="Hombres">
+    <h3>Hombres</h3>
+  </div>
+  <div class="category-card" onclick="showProducts('mujeres')">
+    <img src="https://i.imgur.com/b7wRe84.jpeg" alt="Mujeres">
+    <h3>Mujeres</h3>
+  </div>
+  <div class="category-card" onclick="showProducts('ninos')">
+    <img src="https://i.imgur.com/w8n3maa.jpeg" alt="Niños">
+    <h3>Niños</h3>
+  </div>
+  <div class="category-card" onclick="showProducts('calzado')">
+    <img src="https://plus.unsplash.com/premium_photo-1682435561654-20d84cef00eb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c2hvZXN8ZW58MHx8MHx8fDA%3D&fm=jpg&q=60&w=3000" alt="Calzado">
+    <h3>Calzado</h3>
+  </div>
+</div>
+
+<div id="hombres" class="products"></div>
+<div id="mujeres" class="products"></div>
+<div id="ninos" class="products"></div>
+<div id="calzado" class="products"></div>
+</div>
+
+<footer>
+  <p>© 2025 Tienda de Ropa y Calzado</p>
+</footer>
+
+<!-- Panel de administración -->
+<div id="adminPanel">
+  <h3>Panel de administración</h3>
+  <div id="passArea">
+    <input type="password" id="adminPass" placeholder="Contraseña">
+    <div style="display:flex; justify-content:space-between;">
+      <button onclick="checkPass()">Entrar</button>
+      <button onclick="closePanel()">Cancelar</button>
+    </div>
+  </div>
+  
+  <div id="editArea" style="display:none;">
+    <label>Agregar Nuevo Producto</label>
+    <select id="categorySelect">
+      <option value="hombres">Hombres</option>
+      <option value="mujeres">Mujeres</option>
+      <option value="ninos">Niños</option>
+      <option value="calzado">Calzado</option>
+    </select>
+    <input type="text" id="addName" placeholder="Nombre del producto">
+    <input type="text" id="addPrice" placeholder="Precio">
+    <input type="text" id="addImageURL" placeholder="URL de la imagen">
+    <button onclick="addProduct()">Agregar producto</button>
+
+    <label>Buscar producto:</label>
+    <input type="text" id="searchProduct" placeholder="Buscar..." oninput="filterProducts()">
+
+    <h3>Editar productos existentes</h3>
+    <div id="productList"></div>
+
+    <div id="editForm">
+      <h4>Editar producto</h4>
+      <input type="text" id="editName" placeholder="Nombre">
+      <input type="text" id="editPrice" placeholder="Precio">
+      <input type="text" id="editImg" placeholder="URL Imagen">
+      <button onclick="saveEdit()">Guardar cambios</button>
+      <button onclick="cancelEdit()">Cancelar</button>
+    </div>
+
+    <button onclick="closePanel()">Cerrar panel</button>
+  </div>
+</div>
+
+<script>
+// Evita que Ctrl+A seleccione todo
+document.addEventListener('keydown', e => {
+  if(e.ctrlKey && e.key === 'a') {
+    e.preventDefault();
+    document.getElementById('adminPanel').style.display='block';
+  }
+});
+
+let userProducts = JSON.parse(localStorage.getItem('userProductos')) || [];
+let currentEditId = null;
+
+function loadProducts(){
+  ['hombres','mujeres','ninos','calzado'].forEach(cat=>{
+    const container = document.getElementById(cat);
+    container.innerHTML='';
+    userProducts.filter(p=>p.category===cat).forEach(p=>{
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML=`<img src="${p.img}" alt="${p.name}"><h3>${p.name}</h3><p>${p.price}</p>
+        <a href="https://wa.me/18496546746?text=Hola,%20quiero%20comprar%20${encodeURIComponent(p.name)}" class="btn" target="_blank">Comprar</a>`;
+      container.appendChild(card);
+    });
+  });
+  loadProductList();
+}
+
+function showProducts(id){
+  document.querySelectorAll('.products').forEach(p=>p.style.display='none');
+  const container=document.getElementById(id);
+  container.style.display='flex';
+  container.style.flexWrap='wrap';
+  container.style.justifyContent='center';
+  container.style.flexDirection = window.innerWidth <= 600 ? 'column' : 'row';
+  container.scrollIntoView({behavior:'smooth'});
+}
+
+function checkPass(){
+  const pass=document.getElementById('adminPass').value;
+  if(pass==='08468010'){
+    document.getElementById('passArea').style.display='none';
+    document.getElementById('editArea').style.display='block';
+    loadProductList();
+  } else { alert('Contraseña incorrecta'); }
+}
+
+function addProduct(){
+  const category=document.getElementById('categorySelect').value;
+  const name=document.getElementById('addName').value.trim();
+  const price=document.getElementById('addPrice').value.trim();
+  let img=document.getElementById('addImageURL').value.trim();
+  if(!name || !price){ alert('Completa los campos'); return; }
+  img = img ? img : 'https://via.placeholder.com/220x130?text=Sin+imagen';
+  const id=Date.now();
+  userProducts.push({id, category, name, price, img});
+  localStorage.setItem('userProductos', JSON.stringify(userProducts));
+  loadProducts();
+  document.getElementById('addName').value='';
+  document.getElementById('addPrice').value='';
+  document.getElementById('addImageURL').value='';
+}
+
+function closePanel(){
+  document.getElementById('adminPanel').style.display='none';
+  document.getElementById('editArea').style.display='none';
+  document.getElementById('passArea').style.display='block';
+  document.getElementById('adminPass').value='';
+  cancelEdit();
+}
+
+function loadProductList(){
+  const list = document.getElementById('productList');
+  const search = document.getElementById('searchProduct') ? document.getElementById('searchProduct').value.toLowerCase() : '';
+  list.innerHTML='';
+  userProducts.filter(p=>p.name.toLowerCase().includes(search)).forEach(p=>{
+    const div = document.createElement('div');
+    div.className='product-item';
+    div.textContent = p.name;
+    const btn = document.createElement('button');
+    btn.textContent='Editar';
+    btn.onclick=()=>editProduct(p.id);
+    div.appendChild(btn);
+    list.appendChild(div);
+  });
+}
+
+function filterProducts(){ loadProductList(); }
+
+function editProduct(id){
+  const product = userProducts.find(p=>p.id===id);
+  if(!product) return;
+  currentEditId=id;
+  document.getElementById('editForm').style.display='block';
+  document.getElementById('editName').value=product.name;
+  document.getElementById('editPrice').value=product.price;
+  document.getElementById('editImg').value=product.img;
+}
+
+function saveEdit(){
+  const product = userProducts.find(p=>p.id===currentEditId);
+  if(!product) return;
+  const name=document.getElementById('editName').value.trim();
+  const price=document.getElementById('editPrice').value.trim();
+  const img=document.getElementById('editImg').value.trim();
+  if(!name || !price){ alert('Completa los campos'); return; }
+  product.name=name; product.price=price; product.img=img;
+  localStorage.setItem('userProductos', JSON.stringify(userProducts));
+  loadProducts();
+  cancelEdit();
+}
+
+function cancelEdit(){
+  currentEditId=null;
+  document.getElementById('editForm').style.display='none';
+  document.getElementById('editName').value='';
+  document.getElementById('editPrice').value='';
+  document.getElementById('editImg').value='';
+}
+
+window.onload=loadProducts;
+</script>
+
+</body>
+</html>
